@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brave FB Resend Studio — License & HWID Management Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border: #1f2937;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.4);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--success);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d1d5db;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      width: auto;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      box-shadow: none;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-warning {
+      background: #d97706;
+      box-shadow: none;
+    }
+    .btn-warning:hover {
+      background: #b45309;
+    }
+
+    /* Key Generation Preview */
+    .key-preview {
+      margin-top: 16px;
+      padding: 14px;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px dashed rgba(59, 130, 246, 0.4);
+      border-radius: 10px;
+      display: none;
+    }
+
+    .key-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #60a5fa;
+      letter-spacing: 1px;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+
+    /* Table Styles */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px;
+      font-size: 13px;
+      border-bottom: 1px solid #1a2234;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .lic-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: #93c5fd;
+      font-size: 13px;
+    }
+
+    .hwid-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-active {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-bound {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .status-expired {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+    }
+
+    .search-bar {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+
+  <!-- Firebase SDK imports via modular CDN -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+      getFirestore, 
+      collection, 
+      doc, 
+      setDoc, 
+      getDocs, 
+      deleteDoc, 
+      updateDoc 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Your exact Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGMRjutRKQm9tD7s81AI2XFQS8XagZdCE",
+      authDomain: "otp-resend-brave.firebaseapp.com",
+      projectId: "otp-resend-brave",
+      storageBucket: "otp-resend-brave.firebasestorage.app",
+      messagingSenderId: "236653754423",
+      appId: "1:236653754423:web:37912f0c90d02e8ff9a7b2",
+      measurementId: "G-PSMC24WEZQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.db = db;
+    window.firestoreApi = { doc, setDoc, getDocs, deleteDoc, updateDoc, collection };
+
+    // Trigger initial load
+    window.loadLicenses();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div class="brand-text">
+          <h1>Brave FB Resend Studio — License Center</h1>
+          <p>Real-time Cloud Licensing & Hardware ID (HWID) Control</p>
+        </div>
+      </div>
+      <div>
+        <span class="badge">● Cloud Firestore Connected</span>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-lbl">Total Licenses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: #34d399;" id="stat-active">0</div>
+        <div class="stat-lbl">Active & Valid</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: #60a5fa;" id="stat-bound">0</div>
+        <div class="stat-lbl">HWID Bound Devices</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color: #f87171;" id="stat-revoked">0</div>
+        <div class="stat-lbl">Revoked / Expired</div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid">
+      <!-- Left: Create License Card -->
+      <div class="card">
+        <h2 class="card-title">🔑 Generate License Key</h2>
+        <p class="card-subtitle">Create a new key bound to user and device rules.</p>
+
+        <form id="createKeyForm" onsubmit="handleCreateKey(event)">
+          <div class="form-group">
+            <label>Client / User Name</label>
+            <input type="text" id="clientName" placeholder="e.g. Rakib Hossain" required />
+          </div>
+
+          <div class="form-group">
+            <label>Validity Duration</label>
+            <select id="validityDays" onchange="handleValidityChange()">
+              <option value="7">7 Days (Trial)</option>
+              <option value="30" selected>30 Days (1 Month)</option>
+              <option value="90">90 Days (3 Months)</option>
+              <option value="365">365 Days (1 Year)</option>
+              <option value="lifetime">Lifetime Access</option>
+              <option value="custom">Custom Date</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="customDateGroup" style="display: none;">
+            <label>Custom Expiry Date</label>
+            <input type="date" id="customExpiryDate" />
+          </div>
+
+          <div class="form-group">
+            <label>Pre-assign HWID (Optional)</label>
+            <input type="text" id="preassignedHwid" placeholder="Leave empty for auto-bind on 1st login" />
+          </div>
+
+          <button type="submit" class="btn" id="btnGenKey">
+            <span>⚡ Generate & Save to Firebase</span>
+          </button>
+        </form>
+
+        <div class="key-preview" id="keyPreview">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">Newly Generated Key:</div>
+          <div class="key-box" id="newKeyBox">XXXX-XXXX-XXXX-XXXX</div>
+          <button class="btn btn-sm" onclick="copyNewKey()" style="width: 100%;">📋 Copy Key</button>
+        </div>
+      </div>
+
+      <!-- Right: License List Card -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h2 class="card-title">📋 Active Client Licenses</h2>
+            <p class="card-subtitle" style="margin-bottom: 0;">Manage, reset HWID, or revoke access in real-time.</p>
+          </div>
+          <button class="btn btn-sm" onclick="loadLicenses()" style="width: auto;">🔄 Refresh</button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="🔍 Search by client name, license key, or HWID..." onkeyup="filterLicenses()" />
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>License Key</th>
+                <th>Hardware ID (HWID)</th>
+                <th>Expires</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="licenseTableBody">
+              <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                  Loading cloud license records...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allLicenses = [];
+
+    function handleValidityChange() {
+      const val = document.getElementById("validityDays").value;
+      document.getElementById("customDateGroup").style.display = (val === "custom") ? "block" : "none";
+    }
+
+    function generateKeyString() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const parts = [];
+      for (let p = 0; p < 4; p++) {
+        let chunk = "";
+        for (let i = 0; i < 4; i++) {
+          chunk += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        parts.push(chunk);
+      }
+      return "BFBR-" + parts.join("-");
+    }
+
+    function calculateExpiryDate(selection) {
+      if (selection === "lifetime") return "";
+      if (selection === "custom") {
+        return document.getElementById("customExpiryDate").value || "";
+      }
+      const days = parseInt(selection) || 30;
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().split("T")[0];
+    }
+
+    async function handleCreateKey(e) {
+      e.preventDefault();
+      const client = document.getElementById("clientName").value.trim();
+      const validity = document.getElementById("validityDays").value;
+      const expiry = calculateExpiryDate(validity);
+      const preHwid = document.getElementById("preassignedHwid").value.trim().toUpperCase();
+
+      const key = generateKeyString();
+      const btn = document.getElementById("btnGenKey");
+      btn.disabled = true;
+      btn.innerText = "⏳ Saving to Cloud...";
+
+      try {
+        const { doc, setDoc } = window.firestoreApi;
+        const licDoc = doc(window.db, "licenses", key);
+
+        const data = {
+          clientName: client,
+          key: key,
+          createdAt: new Date().toISOString(),
+          expiresAt: expiry, // "" means Lifetime
+          hwid: preHwid || "",
+          active: true,
+          machineName: ""
+        };
+
+        await setDoc(licDoc, data);
+
+        document.getElementById("newKeyBox").innerText = key;
+        document.getElementById("keyPreview").style.display = "block";
+
+        document.getElementById("clientName").value = "";
+        document.getElementById("preassignedHwid").value = "";
+
+        await loadLicenses();
+      } catch (err) {
+        alert("Error creating license: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "<span>⚡ Generate & Save to Firebase</span>";
+      }
+    }
+
+    function copyNewKey() {
+      const key = document.getElementById("newKeyBox").innerText;
+      navigator.clipboard.writeText(key);
+      alert("License key copied: " + key);
+    }
+
+    window.loadLicenses = async function() {
+      const tbody = document.getElementById("licenseTableBody");
+      if (!window.db) return;
+
+      try {
+        const { collection, getDocs } = window.firestoreApi;
+        const querySnapshot = await getDocs(collection(window.db, "licenses"));
+
+        allLicenses = [];
+        querySnapshot.forEach((doc) => {
+          allLicenses.push({ id: doc.id, ...doc.data() });
+        });
+
+        renderLicenseTable(allLicenses);
+        updateStats(allLicenses);
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--danger); padding: 24px;">Failed to load licenses: ${err.message}</td></tr>`;
+      }
+    };
+
+    function updateStats(list) {
+      const total = list.length;
+      let active = 0;
+      let bound = 0;
+      let revoked = 0;
+
+      const today = new Date().toISOString().split("T")[0];
+
+      list.forEach(lic => {
+        const isExpired = lic.expiresAt && today > lic.expiresAt;
+        if (!lic.active || isExpired) {
+          revoked++;
+        } else {
+          active++;
+        }
+        if (lic.hwid) bound++;
+      });
+
+      document.getElementById("stat-total").innerText = total;
+      document.getElementById("stat-active").innerText = active;
+      document.getElementById("stat-bound").innerText = bound;
+      document.getElementById("stat-revoked").innerText = revoked;
+    }
+
+    function renderLicenseTable(list) {
+      const tbody = document.getElementById("licenseTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">No licenses found. Generate your first key on the left!</td></tr>`;
+        return;
+      }
+
+      const today = new Date().toISOString().split("T")[0];
+
+      let html = "";
+      list.forEach(lic => {
+        const isExpired = lic.expiresAt && today > lic.expiresAt;
+        let statusBadge = "";
+
+        if (!lic.active) {
+          statusBadge = `<span class="status-pill status-expired">REVOKED</span>`;
+        } else if (isExpired) {
+          statusBadge = `<span class="status-pill status-expired">EXPIRED</span>`;
+        } else if (lic.hwid) {
+          statusBadge = `<span class="status-pill status-bound">BOUND</span>`;
+        } else {
+          statusBadge = `<span class="status-pill status-active">ACTIVE (UNBOUND)</span>`;
+        }
+
+        const hwidDisplay = lic.hwid 
+          ? `<span class="hwid-badge" title="${lic.hwid}">${lic.hwid}</span>` 
+          : `<span style="color: var(--text-muted); font-size: 12px;">Auto-bind on login</span>`;
+
+        const expiryDisplay = lic.expiresAt ? lic.expiresAt : `<span style="color: #a78bfa; font-weight: 600;">Lifetime</span>`;
+
+        html += `
+          <tr>
+            <td>
+              <strong>${escapeHtml(lic.clientName || "Unnamed")}</strong>
+              ${lic.machineName ? `<div style="font-size: 11px; color: var(--text-muted);">${escapeHtml(lic.machineName)}</div>` : ""}
+            </td>
+            <td>
+              <span class="lic-code">${lic.key || lic.id}</span>
+              <button onclick="copyText('${lic.key || lic.id}')" style="background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 12px; margin-left: 4px;" title="Copy">📋</button>
+            </td>
+            <td>${hwidDisplay}</td>
+            <td>${expiryDisplay}</td>
+            <td>${statusBadge}</td>
+            <td>
+              <div class="actions-cell">
+                ${lic.hwid ? `<button class="btn btn-sm btn-warning" onclick="resetHwid('${lic.id}')" title="Reset HWID to allow PC change">🔄 Reset HWID</button>` : ""}
+                <button class="btn btn-sm ${lic.active ? 'btn-danger' : ''}" onclick="toggleActive('${lic.id}', ${!lic.active})">
+                  ${lic.active ? '🚫 Revoke' : '✅ Activate'}
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="deleteLicense('${lic.id}')" title="Delete">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function filterLicenses() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = allLicenses.filter(lic => {
+        return (lic.clientName || "").toLowerCase().includes(q) ||
+               (lic.key || lic.id || "").toLowerCase().includes(q) ||
+               (lic.hwid || "").toLowerCase().includes(q) ||
+               (lic.machineName || "").toLowerCase().includes(q);
+      });
+      renderLicenseTable(filtered);
+    }
+
+    window.copyText = function(text) {
+      navigator.clipboard.writeText(text);
+      alert("Copied: " + text);
+    };
+
+    window.resetHwid = async function(id) {
+      if (!confirm("Are you sure you want to RESET the HWID for this license?\nThe client will be able to bind a new computer on their next login.")) return;
+      try {
+        const { doc, updateDoc } = window.firestoreApi;
+        await updateDoc(doc(window.db, "licenses", id), {
+          hwid: "",
+          activatedAt: "",
+          machineName: ""
+        });
+        alert("HWID Reset successfully!");
+        await loadLicenses();
+      } catch (e) {
+        alert("Error resetting HWID: " + e.message);
+      }
+    };
+
+    window.toggleActive = async function(id, newState) {
+      try {
+        const { doc, updateDoc } = window.firestoreApi;
+        await updateDoc(doc(window.db, "licenses", id), {
+          active: newState
+        });
+        await loadLicenses();
+      } catch (e) {
+        alert("Error updating status: " + e.message);
+      }
+    };
+
+    window.deleteLicense = async function(id) {
+      if (!confirm("Are you sure you want to PERMANENTLY DELETE this license key?")) return;
+      try {
+        const { doc, deleteDoc } = window.firestoreApi;
+        await deleteDoc(doc(window.db, "licenses", id));
+        await loadLicenses();
+      } catch (e) {
+        alert("Error deleting license: " + e.message);
+      }
+    };
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+  </script>
+</body>
+</html>
